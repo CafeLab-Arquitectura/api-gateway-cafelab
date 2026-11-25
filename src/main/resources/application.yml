@@ -238,6 +238,8 @@ eureka:
   client:
     serviceUrl:
       defaultZone: ${EUREKA_URL:http://localhost:8761}/eureka
+    # Descarga el registro cada 5 s (por defecto 30 s) para detectar altas/bajas rápidamente
+    registry-fetch-interval-seconds: 5
   instance:
     instance-id: ${WEBSITE_HOSTNAME:localhost}:${spring.application.name}
     prefer-ip-address: false
